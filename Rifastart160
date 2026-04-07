@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa CG 160 Start 2024</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100"><div class="max-w-4xl mx-auto p-4">
+  <div class="bg-white rounded-2xl shadow-lg p-6">
+    <h1 class="text-2xl font-bold text-center mb-4">🚨 RIFA CG 160 START 2024 🚨</h1><img src="https://via.placeholder.com/600x300" class="rounded-xl mb-4 w-full">
+
+<p class="text-center text-lg">💥 Apenas R$25 por número 💥</p>
+
+<div class="mt-4 flex gap-2">
+  <input id="name" placeholder="Seu nome" class="border p-2 rounded w-full">
+  <button onclick="reservarSelecionados()" class="bg-green-500 text-white px-4 rounded">Reservar</button>
+</div>
+
+<div id="numbers" class="grid grid-cols-10 gap-2 mt-4 max-h-96 overflow-y-scroll"></div>
+
+<div class="mt-4 text-center">
+  <p>📲 Pix: <strong>SEU-PIX-AQUI</strong></p>
+  <a href="https://wa.me/SEUNUMERO" class="block mt-2 bg-green-600 text-white py-2 rounded">Chamar no WhatsApp</a>
+</div>
+
+  </div>
+</div><script>
+  const container = document.getElementById('numbers');
+  const total = 1000;
+  let selecionados = [];
+
+  function salvar() {
+    localStorage.setItem('rifa', JSON.stringify(numeros));
+  }
+
+  function carregar() {
+    return JSON.parse(localStorage.getItem('rifa')) || {};
+  }
+
+  let numeros = carregar();
+
+  function render() {
+    container.innerHTML = '';
+    for (let i = 1; i <= total; i++) {
+      const num = document.createElement('div');
+      const key = i.toString().padStart(3, '0');
+
+      num.innerText = key;
+      num.className = "text-center p-2 rounded cursor-pointer";
+
+      if (numeros[key]) {
+        num.classList.add('bg-red-400', 'text-white');
+        num.title = numeros[key];
+      } else if (selecionados.includes(key)) {
+        num.classList.add('bg-yellow-300');
+      } else {
+        num.classList.add('bg-green-200');
+      }
+
+      num.onclick = () => {
+        if (numeros[key]) return;
+
+        if (selecionados.includes(key)) {
+          selecionados = selecionados.filter(n => n !== key);
+        } else {
+          selecionados.push(key);
+        }
+        render();
+      };
+
+      container.appendChild(num);
+    }
+  }
+
+  function reservarSelecionados() {
+    const nome = document.getElementById('name').value;
+    if (!nome) return alert('Digite seu nome');
+
+    selecionados.forEach(num => {
+      numeros[num] = nome;
+    });
+
+    salvar();
+    selecionados = [];
+    render();
+
+    alert('Reservado! Agora faça o pagamento via Pix e envie no WhatsApp');
+  }
+
+  render();
+</script></body>
+</html>
